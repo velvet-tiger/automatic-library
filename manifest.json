@@ -1,5 +1,5 @@
 {
-  "library_version": "0.2.2",
+  "library_version": "0.2.3",
   "manifest_schema": 1,
   "assets": [
     {
@@ -189,42 +189,42 @@
       "pack": "automatic",
       "id": "code",
       "path": "rules/automatic/code.md",
-      "sha256": "e93b2b531dcbd5f8e779413e41ded69122f6735ae4bd9ee60405a98960078d22"
+      "sha256": "1af8efe1594767d352b8980a7f85260e776bcad768deb416ee8aa796e2e66f61"
     },
     {
       "kind": "rule",
       "pack": "automatic",
       "id": "general",
       "path": "rules/automatic/general.md",
-      "sha256": "8459f87c02dd55ba4b3de9a62a3153794ac778e8a5b51963ee61e69a90b59855"
+      "sha256": "eadbb7d2e3d4304385a6fac7f5c1cd90db0096b85274da7310bf309aa200a873"
     },
     {
       "kind": "rule",
       "pack": "automatic",
       "id": "gitignore",
       "path": "rules/automatic/gitignore.md",
-      "sha256": "9a57cbefdf71bbfc571211383469962f5402328393d306ed8d6726a4596c2586"
+      "sha256": "883f76c87b8f169e46e3893b593d57f8b100f1ab38907e6bdf78f0b3de70c000"
     },
     {
       "kind": "rule",
       "pack": "automatic",
       "id": "process",
       "path": "rules/automatic/process.md",
-      "sha256": "9a7a5c7746158b8c3c2dcf2925ab7e44e30bfb0f968ca245b57209ac4082a8d2"
+      "sha256": "948b1ea455b0bad3c28f67055962b7cb370676461ed2e00d88a3256f55a88085"
     },
     {
       "kind": "rule",
       "pack": "automatic",
       "id": "prose",
       "path": "rules/automatic/prose.md",
-      "sha256": "f232c4ea4a1908941ef3c295859e53e1ca55c6f6a31c736edb0a8623afef906d"
+      "sha256": "0f83814688bff9c25f0739bb8403ed3bbab0e4928290bef71a44a836e2900a90"
     },
     {
       "kind": "rule",
       "pack": "automatic",
       "id": "workflow",
       "path": "rules/automatic/workflow.md",
-      "sha256": "8529d5e484f2f83419652e78dc2cebcaabf2c8208ac27905a963e72ec7e855af"
+      "sha256": "89a08680be4f672eb2d344c49d6b1cf9190f0ba03df4877fe9e7162c589d706c"
     },
     {
       "kind": "instruction",

@@ -48,7 +48,7 @@ as security surface.
 - Scope decision and which rows of the table applied.
 - Check results.
 - Findings, with status: fixed, disputed, or needs the owner. "Needs the owner"
-  is allowed only for the three reasons in Phase 7 of the process rule: an owner
+  is allowed only for the three reasons in the Report step of the process rule: an owner
   decision, an explicit user gate, or an unrelated item. Each comes with one
   recommendation, or the ticket for an unrelated item.
 - Anything verified by inspection only.
