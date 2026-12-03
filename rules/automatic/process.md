@@ -3,16 +3,22 @@
 Follow these steps for every task that changes files.
 
 ## 1. Understand
-1. Restate the goal. If it has more than one reading, list them and ask.
-2. Read the relevant files and their neighbours. Match their style, naming, error handling and tests.
-3. If `.agents/commands-index.md` exists, check it for a matching workflow and follow it.
+1. Restate the goal: the problem being solved, not only the action asked for. If it has more than one reading, list them and ask. Assumptions made here carry into every later step.
+2. Note the constraints. Explicit ones: language version, framework, performance, compatibility, security. Implicit ones: what must not break, existing interfaces, deployed behaviour, data integrity.
+3. Read the relevant files, not just their names. Trace what the code depends on and what depends on it. Check how the codebase already solves similar problems, and match that. Find the existing tests, and note what they do not cover.
+4. If `.agents/commands-index.md` exists, check it for a matching workflow and follow it.
 
 ## 2. Plan gate
+Plan the smallest change that solves the whole problem, including every instance of the same defect. Consider failure modes: invalid input, unavailable dependencies, retried operations. If the plan conflicts with a constraint, say so rather than working around it.
+
 Before the first action that changes a file or runs a state-changing command, send the plan as your whole reply and end the turn:
-- **Problem:** what is wrong, and the cause if known.
-- **Solution:** the approach in a short paragraph.
+- **Problem:** what is wrong, and why it matters.
+- **What I found:** the relevant code, its current behaviour, and the cause.
+- **Solution:** the approach in a short paragraph, and why you chose it. No file-level detail.
 - **Plan:** files, functions, tests.
 - **Other:** decisions you need, assumptions, risks, out of scope.
+
+If a heading has nothing to say, keep it and say so in one line.
 
 Reading and searching are allowed before the plan. A ticket or "work on X" is not approval. Only a reply to this plan is. After approval, keep going without stopping, unless the approach, scope or file list changes, or you need a step that the working rules say to ask about first. No "work without asking" mode overrides this gate.
 

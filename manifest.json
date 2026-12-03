@@ -189,14 +189,14 @@
       "pack": "automatic",
       "id": "code",
       "path": "rules/automatic/code.md",
-      "sha256": "1af8efe1594767d352b8980a7f85260e776bcad768deb416ee8aa796e2e66f61"
+      "sha256": "b711fdb79a85fcb89d71d5f9f7cdd39e846d51e446d5cb8ea5f0708da75a5cac"
     },
     {
       "kind": "rule",
       "pack": "automatic",
       "id": "general",
       "path": "rules/automatic/general.md",
-      "sha256": "eadbb7d2e3d4304385a6fac7f5c1cd90db0096b85274da7310bf309aa200a873"
+      "sha256": "3ff13f2707d6914bb614d4df69362efc6c9f8132e70ba8bfea7cc020dd01b312"
     },
     {
       "kind": "rule",
@@ -210,14 +210,14 @@
       "pack": "automatic",
       "id": "process",
       "path": "rules/automatic/process.md",
-      "sha256": "948b1ea455b0bad3c28f67055962b7cb370676461ed2e00d88a3256f55a88085"
+      "sha256": "249859ba87740cdad95f20a12477536514a7db67bfee32d32917ed64b19de1e3"
     },
     {
       "kind": "rule",
       "pack": "automatic",
       "id": "prose",
       "path": "rules/automatic/prose.md",
-      "sha256": "0f83814688bff9c25f0739bb8403ed3bbab0e4928290bef71a44a836e2900a90"
+      "sha256": "9bdd1755fa9fc0b7e0051b51fc750ed23509c91d67907d3b0d512415bd378bc5"
     },
     {
       "kind": "rule",
