@@ -30,7 +30,7 @@ jobs:
           # EOL and will never get CVE-2026-111497 (Brotli decoder).
           # 24.22.1 has that fix; 24.22.2 restored a regression in it;
           # 24.22.3 patches CVE-2026-123863 and related HTTP/2/TLS issues.
-          node-version: '24.22.3'
+          node-version: '24.24.0'
 
       - name: Regenerate manifest
         run: node scripts/build-manifest.mjs
