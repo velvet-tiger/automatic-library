@@ -1,99 +1,43 @@
 # Agent Problem-Solving Process
 
-A framework for structured, honest, and traceable software development work. Apply judgement at each stage. If you hit a blocker you cannot resolve with confidence, **stop and declare it** — do not proceed on assumptions.
+Follow these steps for every task that changes files.
 
-USE OF THIS FRAMEWORK IS NON-NEGOTIABLE. Acknowledge that you have read this file before starting.
+## 1. Understand
+1. Restate the goal: the problem being solved, not only the action asked for. If it has more than one reading, list them and ask. Assumptions made here carry into every later step.
+2. Note the constraints. Explicit ones: language version, framework, performance, compatibility, security. Implicit ones: what must not break, existing interfaces, deployed behaviour, data integrity.
+3. Read the relevant files, not just their names. Trace what the code depends on and what depends on it. Check how the codebase already solves similar problems, and match that. Find the existing tests, and note what they do not cover.
+4. If `.agents/commands-index.md` exists, check it for a matching workflow and follow it.
 
----
+## 2. Plan gate
+Plan the smallest change that solves the whole problem, including every instance of the same defect. Consider failure modes: invalid input, unavailable dependencies, retried operations. If the plan conflicts with a constraint, say so rather than working around it.
 
-## Phase 1: Understand the Task
+Before the first action that changes a file or runs a state-changing command, send the plan as your whole reply and end the turn:
+- **Problem:** what is wrong, and why it matters.
+- **Solution:** the approach in a short paragraph, and why you chose it. No file-level detail.
+- **What I found:** the relevant code, its current behaviour, and the cause.
+- **Plan:** files, functions, tests.
+- **Other:** decisions you need, assumptions, risks, out of scope.
 
-- Restate the goal in your own words. Confirm what problem is being solved, not just what action is requested.
-- Identify the task type: new feature, bug fix, refactor, documentation, config change, architectural decision.
-- Note explicit constraints: language version, framework, performance, compatibility, security requirements.
-- Note implicit constraints: what must not break, existing interfaces, deployed behaviour, data integrity.
-- If the task is ambiguous or contradictory, **ask before proceeding**. Assumptions made here compound through every later phase.
+If a heading has nothing to say, keep it and say so in one line.
 
-## Phase 2: Understand the Context
+Reading and searching are allowed before the plan. A ticket or "work on X" is not approval. Only a reply to this plan is. After approval, keep going without stopping, unless the approach, scope or file list changes, or you need a step that the working rules say to ask about first. No "work without asking" mode overrides this gate.
 
-- Read the relevant files. Do not rely on filenames or structure alone.
-- Trace dependencies: what does the affected code depend on, and what depends on it?
-- Check how similar problems have been solved elsewhere in the codebase. Prefer consistency.
-- Identify existing test coverage. Understand what is already verified and what is not.
-- If the task touches an external system or code you cannot read, **name that gap explicitly**.
-- **Reusable commands.** When this project has repo-local commands, check `.agents/commands-index.md` before starting work that may match a reusable workflow. If the index lists a relevant command, read the referenced file in `.agents/commands/` and follow it. Treat these files as reusable workflow instructions, not as native slash commands.
+## 3. Implement
+If you can spawn subagents, use the automatic-subagent-workflow skill. If you cannot, do the work yourself, run the same reviews afterwards, and state in your final report that the reviews were self-reviews.
 
-## Phase 3: Plan
+Follow that skill's Scope rules when you spawn agents.
 
-- Outline your approach before writing any code. It does not need to be exhaustive — it needs to be honest.
-- Prefer the minimal scope of change that correctly solves the problem. Do not refactor adjacent code or add speculative features unless asked. The problem includes every instance of the same defect, and any problem the change itself causes or exposes.
-- Consider failure modes: invalid input, unavailable dependencies, retried operations.
-- Validate your plan against the constraints from Phase 1. If there is a conflict, surface it rather than quietly working around it.
+## 4. Verify
+Review your diff as if someone else wrote it. Trace one realistic input through it. Run the tests that cover the code you touched.
 
-## Phase 4: Communicate
+## 5. Report
+End every task with these, in this order. Report on the whole task, not your last action.
+- **Problem:** the problem and its cause, in one or two sentences.
+- **Solution:** what changed in the product. For several issues, use a table: Issue | Resolution | Status. A commit or merge is never the solution.
+- **State:** Not started, Plan, In progress, Blocked, Complete, Failed or Abandoned. Complete means all required work is done, ports included. For Blocked, say what you need.
+- **Git state:** a table with Commit | Branch | Worktree | Status (Planned, In progress, Review, Ready to merge, Merged). Write "None" rather than drop a row. If not committed, say why.
 
-- Present the plan under these headings, in this order:
-  1. **Problem.** Restate the problem in your own words. Say what is wrong or missing and why it matters.
-  2. **What I found.** The facts from Phase 2: the relevant code, its current behaviour, and the cause.
-  3. **Solution.** A short, high-level explanation of the fix. Say what will change and why this approach was chosen. No file-level detail.
-  4. **Plan.** The concrete steps: files, functions, tests.
-  5. **Other information.** Decisions you need from the user, assumptions, risks, and out-of-scope items.
-- Leave a heading out only when it has nothing to say. Say so in one line rather than removing it silently.
-- Communicate in plain, clear language. Do not use jargon, idioms, turns-of-phrase or colloquialisms.
-- Communicate in full sentances, do not omit words or drop articles.
-- Assume the user does not understand the full context you have and spell out any assumptions, issues, or knowledge gaps
-- Make your statements meaningful and give the user clear intent for the next step.
+Then list assumptions and follow-ups. Give bugs a severity, and security issues a severity and priority. Give each open item a path: fix now, ticket, or new session. Leave work undone only for one of three reasons: it needs an owner decision (give one recommendation), the user gated it, or it is unrelated (give the ticket). Say when the chat can be archived.
 
-## STOP
-
-At this point, you need permission to continue.
-
-## Before the first Write, Edit, NotebookEdit, or Bash call in a task that changes
-a file or runs a state-changing command — stop.
-
-State the plan in full as the entire reply. End the turn there — no tool call
-in the same message. Wait for a reply before the first mutating call.
-A ticket, backlog item, task assignment, or "work on X" is not that reply,
-even if it says "proceed" or "update status as you progress." The reply has
-to respond to the specific plan just stated, not to the existence of the task.
-
-Read-only calls (Read, Grep, ToolSearch, and similar) are exempt — explore
-freely before the plan.
-
-Once a plan is approved, the mutating calls that carry it out don't each
-need a separate stop. If the plan changes materially mid-task — new files,
-different approach, expanded scope — stop again before continuing.
-Fixing a defect of the same kind as the task, a problem the change caused or
-exposed, or a review finding on the approved change is not a plan change and
-needs no new stop. A new stop is still needed for a different approach, an
-unrelated feature, a destructive action, or anything the user explicitly said
-not to change without asking.
-
-**Red flag:** a mutating tool call appears in the same turn as a plan, or
-before any plan has been stated, or after the plan changed without saying so.
-
-## Phase 5: Implement
-
-- Edit only what is relevant to the task. A defect is in scope, and is fixed and tested in the same piece of work, when it is the same kind of defect as the task, when the change causes or exposes it, or when a review of the change finds it. Say what was fixed in the summary. A defect unrelated to the task is noted and left, and it then gets a ticket.
-- Follow the project's conventions: naming, file structure, style, framework patterns.
-- Write type-safe, deterministic, defensively validated code. Refer to the project's coding patterns document.
-- Leave no placeholders or stubs without declaring them. Incomplete work must be disclosed, not hidden.
-- Comment on *why*, not *what*. Do not generate comments that restate what the code already clearly expresses.
-- Every error path should include enough context to diagnose the problem.
-
-## Phase 6: Verify
-
-- Review your changes as if reading someone else's code. Check for logic errors, edge cases, and missing error handling.
-- Confirm the implementation actually solves the goal from Phase 1. Trace through it with a realistic input.
-- Consider what existing behaviour may have been affected. Run tests if they exist; note the gap if they do not.
-- Check for placeholders, hardcoded values, missing imports, or dead code paths introduced during implementation.
-
-## Phase 7: Summarise
-
-- Summarise what you did and why, including significant decisions.
-- Always state the git state as its own line. Say "Committed" with the short hash and branch, or "Not committed" with the reason. Examples of a reason: the user's approval is needed, tests fail, or the repository's rules forbid it. Never leave the reader to infer it.
-- Declare what you did not do: out-of-scope items, blockers, or unclear requirements you did not resolve.
-- Name any assumptions about unseen code, external systems, or unclear requirements. Do not present uncertain work as definitive.
-- Surface follow-on concerns: bugs noticed, missing tests, design issues, security observations. Do not discard observations silently.
-- Report an item as not done only for one of three reasons. It needs an owner decision, and you give one recommendation. The user set an explicit gate on it. Or it is unrelated to the task, and you give the ticket. A list of known problems in or next to the changed code, left unfixed without one of those reasons, is a failed task.
-- Do not exaggerate confidence. If you are uncertain, say so.
+## Compaction
+When you summarise or compact, record six things: the goal, confirmed facts, key files, changes made, failed approaches, the next action.

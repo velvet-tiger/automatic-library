@@ -1,5 +1,5 @@
 {
-  "library_version": "0.2.2",
+  "library_version": "0.3.0",
   "manifest_schema": 1,
   "assets": [
     {
@@ -165,6 +165,21 @@
     },
     {
       "kind": "skill",
+      "id": "automatic-subagent-workflow",
+      "root": "skills/automatic-subagent-workflow",
+      "files": [
+        {
+          "path": "skills/automatic-subagent-workflow/SKILL.md",
+          "sha256": "00d5c2ad97c70eb07524fdc0ea670c05f74e7daba5a93c834e3558402868bd4e"
+        },
+        {
+          "path": "skills/automatic-subagent-workflow/skill.json",
+          "sha256": "ece616b396fff3c375db42226a182bbb929b3b6827d7f28f97fad02dece3af93"
+        }
+      ]
+    },
+    {
+      "kind": "skill",
       "id": "automatic-testing",
       "root": "skills/automatic-testing",
       "files": [
@@ -182,49 +197,49 @@
       "kind": "manifest-fragment",
       "id": "skill",
       "path": "skills/skill.json",
-      "sha256": "ef90c1f9ad61a52aade933b3fb8e999e2b7daf9414967821c410fc897d593a57"
+      "sha256": "5d6d6e0588a7020b8df2a0594f39dc9bf1817923d1ac707f32447b2710eeabe0"
     },
     {
       "kind": "rule",
       "pack": "automatic",
       "id": "code",
       "path": "rules/automatic/code.md",
-      "sha256": "e93b2b531dcbd5f8e779413e41ded69122f6735ae4bd9ee60405a98960078d22"
+      "sha256": "b711fdb79a85fcb89d71d5f9f7cdd39e846d51e446d5cb8ea5f0708da75a5cac"
     },
     {
       "kind": "rule",
       "pack": "automatic",
       "id": "general",
       "path": "rules/automatic/general.md",
-      "sha256": "8459f87c02dd55ba4b3de9a62a3153794ac778e8a5b51963ee61e69a90b59855"
+      "sha256": "3ff13f2707d6914bb614d4df69362efc6c9f8132e70ba8bfea7cc020dd01b312"
     },
     {
       "kind": "rule",
       "pack": "automatic",
       "id": "gitignore",
       "path": "rules/automatic/gitignore.md",
-      "sha256": "9a57cbefdf71bbfc571211383469962f5402328393d306ed8d6726a4596c2586"
+      "sha256": "883f76c87b8f169e46e3893b593d57f8b100f1ab38907e6bdf78f0b3de70c000"
     },
     {
       "kind": "rule",
       "pack": "automatic",
       "id": "process",
       "path": "rules/automatic/process.md",
-      "sha256": "9a7a5c7746158b8c3c2dcf2925ab7e44e30bfb0f968ca245b57209ac4082a8d2"
+      "sha256": "548747343030c10f5123d4a1b64f08da45b51cfab0241bc1ca2993378858f4c2"
     },
     {
       "kind": "rule",
       "pack": "automatic",
       "id": "prose",
       "path": "rules/automatic/prose.md",
-      "sha256": "f232c4ea4a1908941ef3c295859e53e1ca55c6f6a31c736edb0a8623afef906d"
+      "sha256": "9bdd1755fa9fc0b7e0051b51fc750ed23509c91d67907d3b0d512415bd378bc5"
     },
     {
       "kind": "rule",
       "pack": "automatic",
       "id": "workflow",
       "path": "rules/automatic/workflow.md",
-      "sha256": "8529d5e484f2f83419652e78dc2cebcaabf2c8208ac27905a963e72ec7e855af"
+      "sha256": "89a08680be4f672eb2d344c49d6b1cf9190f0ba03df4877fe9e7162c589d706c"
     },
     {
       "kind": "instruction",

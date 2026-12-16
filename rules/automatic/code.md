@@ -1,128 +1,76 @@
 # Code
 
-Each rule names a specific moment — the point where a bad pattern is about to be written, a false claim is about to be made, or a shortcut is about to be taken. When that moment arrives, stop and apply the rule. Both the stop and the positive pattern that should replace it belong under each rule. The red flag at the end of each rule is the signal that you're in that moment.
+Each rule starts with the moment it applies: the thing you are about to write or say. When you reach that moment, stop and use the fix. The red flag is how you spot the moment.
 
-## 1. Before you write `any`, `unknown` without narrowing, `mixed`, `object`, or an untyped parameter — stop.
+## 1. Before you write `any`, unnarrowed `unknown`, `mixed`, `object`, or an untyped parameter: stop.
+Write the real type. At boundaries (JSON bodies, external APIs, CLI args, env vars), parse with a schema (Zod, io-ts, serde) that returns a typed value. Never `as`-cast past a boundary. If you cannot write the real type, the design is wrong.
+**Red flag:** `as any`, `as unknown as T`, `declare const x: any`.
 
-Write the actual type. At system boundaries (JSON bodies, external APIs, CLI args, env vars) use a parser (Zod, io-ts, schema validation) that produces a typed result; do not `as`-cast past a boundary. Internal code should never need `any`.
+## 2. Before you write a function that both reads and changes state: split it.
+One function queries, another applies. I/O, database and network calls live at the edges. Pure logic sits in the middle, where a unit test can reach it without booting the app.
+**Red flag:** a name with "and", "or" or "then" (getAndSave, loadOrCreate, fetchThenUpdate). A test plan that is "spin up the stack and make a request".
 
-**Red flag:** writing `as any`, `as unknown as T`, `declare const x: any`. If you can't write the real type, the design is wrong.
+## 3. Before you write `class X extends Y`: check whether you only want Y's code.
+If so, compose: pass Y in as a constructor argument. Inherit only for a true is-a relationship, and never more than two concrete levels deep.
+**Red flag:** an abstract base class whose children share only a couple of methods.
 
-## 2. Before you write a function that both reads and mutates — split it.
+## 4. Before you name something `Manager`, `Helper`, `Util`, `Service`, `Handler`, `Processor` or `Controller`: stop.
+Use the domain noun: `OrderRepository`, `InvoiceRenderer`, `SearchIndexCache`. A generic name hides a missing concept.
+**Red flag:** a class held together only by its suffix, such as an `UploadManager` that parses, uploads and caches.
 
-One function queries, another applies. If you can't name the function without the word "and" ("getAndSave", "loadOrCreate", "fetchThenUpdate"), it's doing two things. Side-effecting operations (I/O, DB, network) live at the edges; pure transformations in the middle.
+## 5. Before you write `app(Thing::class)`, `new Client()` or `import { globalState }` inside business logic: stop.
+Pass dependencies in through constructor parameters or function arguments. Hardcoded construction ties code to its environment and blocks testing.
+**Red flag:** a unit test that cannot run because a call deep inside reaches for a service locator or a global.
 
-**Red flag:** a function that returns a value AND changes global/DB/disk state.
+## 6. Before you write `catch (\Throwable)`, `catch (Exception)`, `catch (_)` or `except:`: stop.
+Catch only the types you expect to handle. Broad catches hide bugs. When you rethrow, add context: what you were doing, the input id, and the upstream call that failed. If you deliberately ignore an error, say why in the catch body.
+**Red flag:** an empty catch block, or one that holds only `// silence`.
 
-## 3. Before you write `class X extends Y` — check if you're reusing code.
+## 7. Before you write anything that touches an external system: check it is safe to re-run.
+Database writes, API calls, event publishes, queue sends and migrations must give the same result when retried with the same input. If the design cannot do that (for example, it generates IDs inline), fix the design or document why.
+**Red flag:** a handler that acts differently on retry, with no comment explaining it.
 
-If yes, compose instead: pass Y as a constructor arg. Inheritance is only for genuine is-a relationships. Never go more than two concrete levels deep.
+## 8. Before you quietly default a missing or invalid input: stop.
+A missing env var fails at startup. A malformed payload is rejected at the boundary with a specific error. Unexpected state fails loudly. Silent fallbacks are worse than failures, because the caller never finds out.
+**Red flag:** `env.FOO ?? ''`, `config.value || 'default'`, `if (!x) return []`, or `catch { return null }` where null should mean "missing", not "error".
 
-**Red flag:** "abstract" base classes with concrete children whose only shared behaviour is a couple of methods.
+## 9. Before you hardcode a credential, secret, URL or IP: stop.
+Read it from config or a secrets manager. Clean external input at the boundary, not halfway through. Ask for the narrowest permission scope you need.
+**Red flag:** a string that starts with `sk-`, `AKIA` or `https://prod.`, or a URL with credentials in it.
 
-## 4. Before you name something `Manager`, `Helper`, `Util`, `Service`, `Handler`, `Processor`, `Controller` — stop.
+## 10. Before you finish a function over about 50 lines: check whether it is two functions.
+Fifty is a signal, not a hard limit. Blank lines that separate "phases" usually mark separate functions.
+**Red flag:** you have to scroll to read it, or its docstring reads like a to-do list.
 
-Reach for the domain noun: `OrderRepository`, `InvoiceRenderer`, `SearchIndexCache`. Generic names hide missing concepts.
+## 11. Before you write a comment: check that it says something the code cannot.
+Comments explain why: a non-obvious constraint, a workaround for a named bug, a hidden invariant, domain context. Every public class and function gets one, covering purpose, inputs, outputs and side effects. Elsewhere, delete a comment if removing it would not confuse a future reader. Ticket ids are fine. References to "this fix" or the current PR are not, because they rot.
+**Red flag:** `// loop over users`, `// check if valid`, `// return the result`.
 
-**Red flag:** a class whose only cohesion is the suffix; e.g. `UploadManager` doing parsing, upload, and caching.
+## 12. Before you write the first line: read the surrounding files.
+Match the language version, framework idioms, linter config, naming, import order, error handling and test library. Consistency beats personal preference. If the convention cannot be worked out and it changes the result, ask.
+**Red flag:** your code looks different from its neighbours.
 
-## 5. Before you write `app(Thing::class)`, `new Client()`, `import { globalState }` inside business logic — stop.
+## 13. Before you write "ready", "done", "works", "fixed" or "deployed": produce the evidence.
+Run the command that proves it, and include the output, exit code or resulting state. Without evidence, label it a prediction: "I expect this to work because X, but I have not verified it."
+For anything the user will deploy or run, the evidence is a numbered script. It starts from the user's current state and ends with a check whose expected output you state. Each value they must fill in is shown in its exact format. Caveats go inside the steps, not in a list after them.
+**Red flag:** "ready to deploy" without having just run `terraform plan`, `docker run` or similar. "Now just run X" when you have not confirmed X works from where the user is. "Fill in real values" with no format.
 
-Dependencies arrive via constructor parameters or function arguments. Hardcoded instantiation ties the code to its environment and kills testability.
+## 14. Before you commit a file the reader must rename or uncomment to activate: stop.
+A reviewer skimming the diff cannot tell inert files from live ones. Use one of these instead:
+- Live config behind a flag that defaults to off (`count = var.enable_ts ? 1 : 0`).
+- A code block in the README.
+- A setup script that generates the file and asks for values.
 
-**Red flag:** a unit test that can't run because a downstream call reaches for a service locator or global.
+The only exception is `.env.local.example` when setup step 1 is literally `cp .env.local.example .env.local`. Do not extend it to `.tf.example`, `.yml.example` or similar.
+**Red flag:** a new file ending in `.example`, `.template`, `.sample` or `.disabled`. Commented-out code left for someone to switch on.
 
-## 6. Before you write `catch (\Throwable)`, `catch (Exception)`, `catch (_)`, `except:` — stop.
+## 15. When something behaves unexpectedly: diagnose simplest-first.
+Work up these rungs in order, and run the check yourself:
+1. Does the thing exist? (`ls`, `kubectl get`, `terraform state list`)
+2. Did the process run? (CI status, logs, command history, modified times)
+3. Did it read and write the right things? (file contents, image digests, config values)
+4. Is its configuration right? (env vars, flags, permissions)
+5. Only now: caching, digest pinning, races, protocol mismatches.
 
-Catch the specific types you actually expect to handle. Broad catches mask bugs. When rethrowing, wrap with context: what was being attempted, the input id, the upstream call that failed. Don't swallow errors silently; if you're going to ignore one, document why in the catch body.
-
-**Red flag:** `// silence` or an empty catch block.
-
-## 7. Before you write anything that hits an external system — check idempotency.
-
-Every side-effecting operation (DB write, API call, event publish, queue send, schema migration) must be safe to re-run with the same inputs. If your design can't guarantee that — because e.g. it auto-increments or generates random IDs inline — fix the design or document the non-idempotency.
-
-**Red flag:** a handler that behaves differently on retry than on first call, with no comment explaining why.
-
-## 8. Before you silently default a missing/invalid input — stop.
-
-Missing env var → throw at boot. Malformed payload → reject at the boundary with a specific status. Unexpected state → fail loudly, not with a shrugging default. Silent degradation is worse than failure because the caller never learns.
-
-**Red flag:** `env.FOO ?? ''`, `config.value || 'default'`, `if (!x) return []`, `try { ... } catch { return null }` on code paths where null is a legitimate value meaning "missing" instead of "error".
-
-## 9. Before you hardcode a credential, secret, URL, or IP — stop.
-
-Read from env/secrets manager. Sanitize external input at the boundary, not halfway through. Request the narrowest IAM/scope you need. If you're about to embed a value that depends on environment, use config.
-
-**Red flag:** a string constant that starts with `sk-`, `AKIA`, `https://prod.`, or looks like a URL with credentials in the path.
-
-## 10. Before you write logic you can only test by booting the app — extract it.
-
-A function that takes concrete inputs and returns concrete outputs is testable; a function that reads globals, queries a DB, and sends emails is not. Push the effects to the edges, keep the logic pure.
-
-**Red flag:** your only test strategy is "spin up the stack and make a request".
-
-## 11. Before you finish a function that's >50 lines or requires "and" to describe — split it.
-
-Max-50 is not holy writ, but it's a signal. If your function's name is "processOrderAndSendConfirmation" it's two functions. If the body has blank-line-delimited sections, each section is probably its own function.
-
-**Red flag:** scrolling through one function. Blank lines used to demarcate "phases". A docstring that reads like a TODO list.
-
-## 12. Before you write a comment — check if it restates the code.
-
-Comments explain *why* — a non-obvious constraint, a workaround for a specific bug, a hidden invariant, domain context that can't be encoded in a type. Every public class and function is a place where a *why* comment belongs: purpose, inputs, outputs, side effects. Elsewhere, if removing the comment wouldn't confuse a future reader, delete it. Never write a comment that paraphrases the next line.
-
-**Red flag:** `// loop over users`, `// check if valid`, `// return the result`. Also: referring to the current task / fix / PR number — that rots the moment the code moves. Comments that note a task or ticket number for reference is okay.
-
-## 13. Before you start coding, read the surrounding files.
-
-Language version, framework idioms, linter config, naming patterns, test conventions. Match what's already there; consistency outranks personal preference. If the project can't be inferred and it materially affects the output, ask.
-
-**Red flag:** your code looks stylistically different from its neighbours (imports order, naming casing, error handling pattern, testing library).
-
-## 14. Before you write "ready", "done", "works", "fixed", "deployed" — produce the evidence.
-
-Run the command that proves it. Include the output — or the exit code, or the concrete state — in your response. If you don't have evidence to hand, label the claim as a prediction: "I believe this should work because X, but I haven't verified."
-
-When the claim is about a deploy-able artifact, the evidence is a literal command sequence the user runs, starting from their current state, ending with a verification whose expected output you describe. "Ready, with three caveats" is not a ready claim; the caveats are the script.
-
-**Red flag:** you're about to type "ready to deploy" without having just run `terraform plan` or `docker run` or equivalent. You're about to write a bulleted list of "things to check" instead of a numbered script.
-
-## 15. Never ship an artifact that requires reader convention to be operational.
-
-If a file, flag, or setting sits in the repo looking done but requires the reader to know a naming convention or recognise an `.example` suffix to actually activate it, you've made the repo unreadable at face value. A reviewer skimming the diff can't tell which files are live and which are inert.
-
-Acceptable alternatives:
-- Check in active config guarded by a boolean flag (`count = var.enable_ts ? 1 : 0`, feature flag defaulting to off). Activation is one visible variable flip.
-- Put the template in a README code block, not as a standalone file next to real ones.
-- Generate the file at install time via a `bin/setup` script that prompts for values.
-
-The `.env.local.example` → `.env.local` pattern is the one narrow exception, and only when step 1 of the setup instructions is literally `cp .env.local.example .env.local`. Don't extend it to `.tf.example`, `.yml.example`, etc.
-
-**Red flag:** you're about to check in a file whose name ends in `.example`, `.template`, `.sample`, `.disabled`, or similar. You're about to comment out code and leave it, intending the reader to uncomment it later.
-
-## 16. Diagnose simplest-first.
-
-When the user reports an unexpected outcome, the first question is always "did the thing run / does the resource exist?" Not "what exotic failure mode could produce this symptom?"
-
-Rung-by-rung:
-1. Does the resource exist? (`kubectl get`, `gcloud ... list`, `ls`, `terraform state list`, file existence)
-2. Did the intended process run? (CI status, logs, command history, last-modified times)
-3. Did it touch the right inputs/outputs? (file contents, image digests, config values)
-4. Is its configuration correct? (env vars, flags, permissions)
-5. Only now: mechanism-level explanations (caching, digest pinning, race conditions, protocol mismatches)
-
-Work up, not down. The boring precondition is almost always the real failure.
-
-**Red flag:** you're theorising about Cloud Run digest pinning or DNS caching before running `list` to confirm the thing even exists. You're reaching for a complex explanation when a simpler one hasn't been ruled out.
-
-## 17. When you catch yourself about to violate 14–16, stop and rewrite.
-
-Triggers that mean you're shipping a bad handoff:
-- "Now just run X" without confirming X works from the user's current state.
-- "Fill in real values" without showing the exact format, field by field.
-- A "ready" claim followed by three caveats — the caveats are the script; move them inline.
-- Jumping to a sophisticated failure theory before checking whether the obvious precondition holds.
-- A suggestion that depends on the user noticing a file-name suffix, a commented-out block, or a convention you didn't state.
-
-In each case: rewrite as a numbered script, run the simplest diagnostic yourself, or spell out the convention explicitly as step 1.
+The boring precondition is usually the real failure.
+**Red flag:** you are theorising about DNS caching before you have confirmed the resource exists.

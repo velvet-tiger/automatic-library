@@ -86,6 +86,13 @@
       "tags": ["security", "vulnerability", "auth", "review", "adversarial-review", "data-flow", "dependencies", "infrastructure"]
     },
     {
+      "name": "automatic-subagent-workflow",
+      "path": "./automatic-subagent-workflow",
+      "description": "Run large or review-worthy tasks through development, QA and security sub-agents. Use for complex work that needs a code or security review.",
+      "category": "development",
+      "tags": ["subagents", "workflow", "code-review", "security-review", "qa", "orchestration"]
+    },
+    {
       "name": "automatic-testing",
       "path": "./automatic-testing",
       "description": "Principles and patterns for writing effective tests. Use when writing unit, integration, or end-to-end tests, or reviewing test quality.",

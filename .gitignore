@@ -3,3 +3,6 @@ node_modules/
 dist/
 *.tar.gz
 *.tar.gz.sig
+
+# Minisign secret key for signing releases. Never commit it.
+library.sec

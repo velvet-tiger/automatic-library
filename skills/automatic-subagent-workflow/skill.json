@@ -1,0 +1,39 @@
+{
+  "$schema": "https://skills.json.org/schema/1.0.0/skills.schema.json",
+  "name": "automatic-subagent-workflow",
+  "version": "1.0.0",
+  "description": "A sub-agent workflow for development, checks and review",
+  "author": {
+    "name": "Automatic",
+    "url": "https://github.com/velvet-tiger/automatic"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/velvet-tiger/automatic-library.git",
+    "directory": "skills/automatic-subagent-workflow"
+  },
+  "keywords": [
+    "subagents",
+    "workflow",
+    "code-review",
+    "security-review",
+    "qa"
+  ],
+  "skills": [
+    {
+      "name": "automatic-subagent-workflow",
+      "path": ".",
+      "description": "Run large or review-worthy tasks through development, QA and security sub-agents. Use for complex work that needs a code or security review.",
+      "category": "development",
+      "tags": [
+        "subagents",
+        "workflow",
+        "code-review",
+        "security-review",
+        "qa",
+        "orchestration"
+      ]
+    }
+  ]
+}
