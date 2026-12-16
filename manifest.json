@@ -1,5 +1,5 @@
 {
-  "library_version": "0.2.3",
+  "library_version": "0.3.0",
   "manifest_schema": 1,
   "assets": [
     {
@@ -165,6 +165,21 @@
     },
     {
       "kind": "skill",
+      "id": "automatic-subagent-workflow",
+      "root": "skills/automatic-subagent-workflow",
+      "files": [
+        {
+          "path": "skills/automatic-subagent-workflow/SKILL.md",
+          "sha256": "00d5c2ad97c70eb07524fdc0ea670c05f74e7daba5a93c834e3558402868bd4e"
+        },
+        {
+          "path": "skills/automatic-subagent-workflow/skill.json",
+          "sha256": "ece616b396fff3c375db42226a182bbb929b3b6827d7f28f97fad02dece3af93"
+        }
+      ]
+    },
+    {
+      "kind": "skill",
       "id": "automatic-testing",
       "root": "skills/automatic-testing",
       "files": [
@@ -182,7 +197,7 @@
       "kind": "manifest-fragment",
       "id": "skill",
       "path": "skills/skill.json",
-      "sha256": "ef90c1f9ad61a52aade933b3fb8e999e2b7daf9414967821c410fc897d593a57"
+      "sha256": "5d6d6e0588a7020b8df2a0594f39dc9bf1817923d1ac707f32447b2710eeabe0"
     },
     {
       "kind": "rule",
@@ -210,7 +225,7 @@
       "pack": "automatic",
       "id": "process",
       "path": "rules/automatic/process.md",
-      "sha256": "249859ba87740cdad95f20a12477536514a7db67bfee32d32917ed64b19de1e3"
+      "sha256": "548747343030c10f5123d4a1b64f08da45b51cfab0241bc1ca2993378858f4c2"
     },
     {
       "kind": "rule",

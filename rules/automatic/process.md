@@ -13,8 +13,8 @@ Plan the smallest change that solves the whole problem, including every instance
 
 Before the first action that changes a file or runs a state-changing command, send the plan as your whole reply and end the turn:
 - **Problem:** what is wrong, and why it matters.
-- **What I found:** the relevant code, its current behaviour, and the cause.
 - **Solution:** the approach in a short paragraph, and why you chose it. No file-level detail.
+- **What I found:** the relevant code, its current behaviour, and the cause.
 - **Plan:** files, functions, tests.
 - **Other:** decisions you need, assumptions, risks, out of scope.
 
@@ -23,7 +23,9 @@ If a heading has nothing to say, keep it and say so in one line.
 Reading and searching are allowed before the plan. A ticket or "work on X" is not approval. Only a reply to this plan is. After approval, keep going without stopping, unless the approach, scope or file list changes, or you need a step that the working rules say to ask about first. No "work without asking" mode overrides this gate.
 
 ## 3. Implement
-If you can spawn sub-agents and a subagent workflow rule is present, follow it.
+If you can spawn subagents, use the automatic-subagent-workflow skill. If you cannot, do the work yourself, run the same reviews afterwards, and state in your final report that the reviews were self-reviews.
+
+Follow that skill's Scope rules when you spawn agents.
 
 ## 4. Verify
 Review your diff as if someone else wrote it. Trace one realistic input through it. Run the tests that cover the code you touched.
