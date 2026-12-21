@@ -45,6 +45,11 @@ jobs:
     steps:
       - name: Check out at the tag
         uses: actions/checkout@v4
+        with:
+          # No step pushes with git, and later steps build and run code
+          # from the app repo and crates.io. Do not leave the
+          # contents:write token in .git/config for them to read.
+          persist-credentials: false
 
       - name: Install Node 24
         uses: actions/setup-node@v4
@@ -72,7 +77,9 @@ jobs:
         id: ml_dsa
         env:
           ML_DSA_SIGNING: ${{ vars.ML_DSA_SIGNING }}
-          ML_DSA_PRIVATE_KEY: ${{ secrets.ML_DSA_PRIVATE_KEY }}
+          # Only whether the secret is set. The key itself is passed to
+          # the signing step alone.
+          ML_DSA_KEY_SET: ${{ secrets.ML_DSA_PRIVATE_KEY != '' }}
         run: |
           # Off unless the repository variable is exactly `enabled`. Any
           # other non-empty value is a typo, so refuse it rather than
@@ -83,7 +90,7 @@ jobs:
               echo "enabled=false" >> "$GITHUB_OUTPUT"
               ;;
             enabled)
-              if [ -z "$ML_DSA_PRIVATE_KEY" ]; then
+              if [ "$ML_DSA_KEY_SET" != true ]; then
                 echo "::error::ML_DSA_SIGNING is 'enabled' but the ML_DSA_PRIVATE_KEY secret is not set. See KEYGEN.md." >&2
                 exit 1
               fi

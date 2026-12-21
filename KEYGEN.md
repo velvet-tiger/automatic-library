@@ -143,7 +143,7 @@ Do steps 1 to 5 on a machine you trust. Only steps 1 and 3 need the network. Run
 9. Cut the next library release as described below. Then download its assets and check the bundle against the app's key list.
 
    ```bash
-   mkdir check && cd check
+   cd "$(mktemp -d)"
    gh release download vX.Y.Z --repo velvet-tiger/automatic-library --pattern 'library-vX.Y.Z.zip*'
    "$PQC_SIGN" verify library \
      --archive library-vX.Y.Z.zip --version X.Y.Z \
