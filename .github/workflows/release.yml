@@ -4,8 +4,13 @@ name: Release
 # archive (`library-vX.Y.Z.zip` + `.minisig`) that the Automatic desktop
 # app downloads and verifies at refresh time.
 #
-# See KEYGEN.md for how the minisign keypair is generated and how the
-# private-key + password secrets are stored in this repo.
+# When the repository variable ML_DSA_SIGNING is `enabled`, the release
+# also carries `library-vX.Y.Z.zip.sigs.json`, an ML-DSA-65 signature
+# bundle made by the app repo's `tools/pqc-sign` (VEL-744). It stays off
+# until an app release trusts the ML-DSA-65 public keys.
+#
+# See KEYGEN.md for how the minisign and ML-DSA-65 keys are generated and
+# how their secrets are stored in this repo.
 on:
   push:
     tags:
@@ -25,6 +30,18 @@ jobs:
       # `${{ github.ref_name }}` directly. github.ref_name is
       # attacker-controllable if the repo permits arbitrary tag creation.
       TAG: ${{ github.ref_name }}
+      # Commit of velvet-tiger/automatic that pqc-sign and the library key
+      # list are taken from. Pinned to a SHA so a push to the app repo
+      # cannot change what signs releases. Bump it to the app release that
+      # ships the ML-DSA-65 public keys before turning signing on. See
+      # KEYGEN.md.
+      PQC_SIGN_REF: 0ff9007d34c200951d7974a20695d16d048d7b06
+      # Rust toolchain for building pqc-sign. Pinned so a new stable
+      # release cannot change the signer between two library releases.
+      PQC_SIGN_RUST: '1.100.1'
+      # Where the app repo is checked out. It is only checked out after
+      # the archive is built, so it never ends up inside the archive.
+      PQC_SIGN_SRC: .pqc-sign-src
     steps:
       - name: Check out at the tag
         uses: actions/checkout@v4
@@ -50,6 +67,34 @@ jobs:
             exit 1
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Check ML-DSA signing settings
+        id: ml_dsa
+        env:
+          ML_DSA_SIGNING: ${{ vars.ML_DSA_SIGNING }}
+          ML_DSA_PRIVATE_KEY: ${{ secrets.ML_DSA_PRIVATE_KEY }}
+        run: |
+          # Off unless the repository variable is exactly `enabled`. Any
+          # other non-empty value is a typo, so refuse it rather than
+          # silently publishing without the ML-DSA bundle.
+          case "$ML_DSA_SIGNING" in
+            '')
+              echo "::notice::ML-DSA signing is off (repository variable ML_DSA_SIGNING is not 'enabled'). Publishing the minisign signature only."
+              echo "enabled=false" >> "$GITHUB_OUTPUT"
+              ;;
+            enabled)
+              if [ -z "$ML_DSA_PRIVATE_KEY" ]; then
+                echo "::error::ML_DSA_SIGNING is 'enabled' but the ML_DSA_PRIVATE_KEY secret is not set. See KEYGEN.md." >&2
+                exit 1
+              fi
+              echo "ML-DSA signing is on."
+              echo "enabled=true" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "::error::Repository variable ML_DSA_SIGNING must be 'enabled' or unset, not '$ML_DSA_SIGNING'. See KEYGEN.md." >&2
+              exit 1
+              ;;
+          esac
 
       - name: Verify manifest.json is up to date
         run: |
@@ -135,12 +180,67 @@ jobs:
           # Sanity: the sig file must exist and be non-empty.
           test -s "$ARCHIVE.minisig"
 
+      - name: Check out pqc-sign at the pinned app commit
+        if: steps.ml_dsa.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: velvet-tiger/automatic
+          ref: ${{ env.PQC_SIGN_REF }}
+          path: ${{ env.PQC_SIGN_SRC }}
+          persist-credentials: false
+
+      - name: Build pqc-sign
+        if: steps.ml_dsa.outputs.enabled == 'true'
+        run: |
+          rustup toolchain install "$PQC_SIGN_RUST" --profile minimal
+          # --locked builds the exact dependency versions in pqc-sign's
+          # Cargo.lock, including the aws-lc-rs the app's verifier uses.
+          cargo +"$PQC_SIGN_RUST" build --release --locked \
+            --manifest-path "$PQC_SIGN_SRC/tools/pqc-sign/Cargo.toml"
+          echo "PQC_SIGN=$GITHUB_WORKSPACE/$PQC_SIGN_SRC/tools/pqc-sign/target/release/pqc-sign" >> "$GITHUB_ENV"
+
+      - name: Sign archive with ML-DSA-65
+        if: steps.ml_dsa.outputs.enabled == 'true'
+        env:
+          ML_DSA_PRIVATE_KEY: ${{ secrets.ML_DSA_PRIVATE_KEY }}
+        run: |
+          # pqc-sign reads the key from the environment, so it is never
+          # written to disk or passed on the command line. It writes
+          # "$ARCHIVE.sigs.json" and checks it against the signing key.
+          "$PQC_SIGN" sign-library \
+            --archive "$ARCHIVE" \
+            --version "$VERSION" \
+            --key-env ML_DSA_PRIVATE_KEY
+          test -s "$ARCHIVE.sigs.json"
+
+      - name: Verify the ML-DSA bundle against the app's key list
+        if: steps.ml_dsa.outputs.enabled == 'true'
+        run: |
+          # Check the bundle the way the app does, with the key list
+          # compiled into the app at PQC_SIGN_REF. An app that lists
+          # ML-DSA-65 keys refuses a present bundle that does not verify,
+          # so a failure here must stop the release before it is published.
+          KEYS="$PQC_SIGN_SRC/src-tauri/keys/library-keys.json"
+          if ! jq -e 'any(.[]; .alg == "ml-dsa-65")' "$KEYS" > /dev/null; then
+            echo "::error::The app key list at PQC_SIGN_REF ($PQC_SIGN_REF) has no ML-DSA-65 key. Bump PQC_SIGN_REF to the app release that ships the keys. See KEYGEN.md." >&2
+            exit 1
+          fi
+          "$PQC_SIGN" verify library \
+            --archive "$ARCHIVE" \
+            --version "$VERSION" \
+            --bundle "$ARCHIVE.sigs.json" \
+            --keys "$KEYS"
+
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          ML_DSA_ENABLED: ${{ steps.ml_dsa.outputs.enabled }}
         run: |
+          ASSETS=("$ARCHIVE" "$ARCHIVE.minisig")
+          if [ "$ML_DSA_ENABLED" = "true" ]; then
+            ASSETS+=("$ARCHIVE.sigs.json")
+          fi
           gh release create "$TAG" \
-            "$ARCHIVE" \
-            "$ARCHIVE.minisig" \
+            "${ASSETS[@]}" \
             --title "$TAG" \
             --generate-notes
