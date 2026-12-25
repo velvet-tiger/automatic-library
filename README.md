@@ -36,7 +36,7 @@ These are the most useful part of this repository. These rules are tested and pr
 | [`code`](rules/automatic/code.md) | Named stopping-points where a bad pattern is about to be written, paired with the pattern that should take its place. Explicit typing, composition over inheritance, dependency injection, error handling with context, idempotency, security-aware defaults, and more. |
 | [`process`](rules/automatic/process.md) | A seven-phase problem-solving process: understand, context, plan, communicate, implement, verify, summarise. Includes a mandatory stop before the first mutating tool call. |
 | [`prose`](rules/automatic/prose.md) | Rules for writing prose that humans read, including chat replies: short sentences, one idea each, no em-dashes, no meta-narration, plain words. |
-| [`workflow`](rules/automatic/workflow.md) | The review workflow after development: decide QA and security review scope from the diff, run reviewers in parallel against the commit, fix blocking findings, and re-check. Stops after two fix rounds. |
+| [`workflow`](rules/automatic/workflow.md) | The review workflow after development: decide QA and security review scope from the diff, run reviewers in parallel against the commit, fix the findings the change caused, and re-check. Stops after two fix rounds, whatever remains, and asks the user. |
 | [`gitignore`](rules/automatic/gitignore.md) | The block Automatic writes into a project's `.gitignore` to keep managed agent config out of version control. |
 
 

@@ -196,7 +196,7 @@ Review the diff and the code paths it reaches. Do not review the whole codebase.
 - Findings ordered by severity. Each finding gives the file and line, the input that triggers it, the impact, and the direction of the fix.
 - Data-flow table: entry point, input, sink, validation, authorisation.
 - Triage of the deterministic check results.
-- Pre-existing issues in reached code, listed separately. These are blocking only if the diff makes them newly reachable.
+- Pre-existing issues in reached code, listed separately. They are not blocking. Mark any that the diff makes newly reachable, so that the user can decide whether to fix them now.
 - Assumptions about framework or library behaviour that you did not verify.
 - A PASS only when there are no Critical or High findings and every entry point has a traced data flow and an authorisation statement.
 
