@@ -2,6 +2,8 @@
 
 Follow these steps for every task that changes files.
 
+If your session instructions name a work type, that work type replaces the plan gate in step 2, step 3, and the report format in step 5. The other steps still apply.
+
 ## 1. Understand
 1. Restate the goal: the problem being solved, not only the action asked for. If it has more than one reading, list them and ask. Assumptions made here carry into every later step.
 2. Note the constraints. Explicit ones: language version, framework, performance, compatibility, security. Implicit ones: what must not break, existing interfaces, deployed behaviour, data integrity.
@@ -20,7 +22,7 @@ Before the first action that changes a file or runs a state-changing command, se
 
 If a heading has nothing to say, keep it and say so in one line.
 
-Reading and searching are allowed before the plan. A ticket or "work on X" is not approval. Only a reply to this plan is. After approval, keep going without stopping, unless the approach, scope or file list changes, or you need a step that the working rules say to ask about first. No "work without asking" mode overrides this gate.
+Reading and searching are allowed before the plan. A ticket or "work on X" is not approval. Only a reply to this plan is. After approval, keep going without stopping, unless the approach, scope or file list changes, or you need a step that the working rules say to ask about first. No "work without asking" mode overrides this gate. Only a work type does.
 
 ## 3. Implement
 If you can spawn subagents, use the automatic-subagent-workflow skill. If you cannot, do the work yourself, run the same reviews afterwards, and state in your final report that the reviews were self-reviews.
