@@ -104,18 +104,22 @@ cryptography, or secrets. If unsure, treat the file as high-risk.
       change in one sentence.
     - Return contract: finding count by severity and the file path for each
       review performed, or "no findings".
-5. Read the findings files and merge duplicates. Critical and High findings
-   are blocking. Medium and Low findings are fixed in the same fix round,
-   unless a fix needs an owner decision or the user gated it.
+5. Read the findings files and merge duplicates. Critical and High findings are
+   blocking. The first fix round fixes every finding the change caused, unless a
+   fix needs an owner decision or the user gated it. A second round fixes only
+   Critical and High findings the change caused. List the rest in the final
+   report. Make a fix of a few lines yourself. Do not send it to an agent.
 6. Send the same development agent (continue it, do not spawn a new one) the
-   findings file paths and any IDs to skip. It fixes them and commits.
-   Return contract: commit SHA, and for each ID "fixed" or "disputed" with one
-   sentence.
+   findings file paths and any IDs to skip, including those you fix yourself. It
+   fixes the rest and commits. Return contract: commit SHA, and for each ID
+   "fixed" or "disputed" with one sentence.
 7. Repeat step 2 against the fix commit.
 8. Send each reviewer one message (continue it): the fix commit SHA and the
    IDs it raised. It reads `git diff <reviewed sha>..<fix sha>` and returns,
    for each ID, "resolved" or "not resolved" with one sentence. Re-check only.
-9. If blocking findings remain after two fix rounds, stop and report to the user.
+9. Two fix rounds is the limit for the whole task, whatever the severity of what
+   remains. Splitting the task or using a new agent does not reset the count.
+   Then stop, list what is open, and ask the user.
 
 ## Final report
 
@@ -123,7 +127,8 @@ cryptography, or secrets. If unsure, treat the file as high-risk.
 - Reviewer layout used, with the changed-line count.
 - Check results.
 - Findings, with status: fixed, disputed, or needs the owner. "Needs the owner"
-  is allowed only for the three reasons in the Report step of the process rule: an owner
-  decision, an explicit user gate, or an unrelated item. Each comes with one
-  recommendation, or the ticket for an unrelated item.
+  is allowed only for the four reasons in the Report step of the process rule: an owner
+  decision, an explicit user gate, an unrelated item, or a finding past the fix
+  round limit. Each comes with one recommendation, or the ticket for an unrelated
+  item.
 - Anything verified by inspection only.

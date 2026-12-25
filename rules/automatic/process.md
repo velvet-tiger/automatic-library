@@ -18,11 +18,12 @@ Before the first action that changes a file or runs a state-changing command, se
 - **Solution:** the approach in a short paragraph, and why you chose it. No file-level detail.
 - **What I found:** the relevant code, its current behaviour, and the cause.
 - **Plan:** files, functions, tests.
+- **Size:** how many agents, how many runs (each start or follow-up message is one), and roughly how long. Say "no agents" if none.
 - **Other:** decisions you need, assumptions, risks, out of scope.
 
 If a heading has nothing to say, keep it and say so in one line.
 
-Reading and searching are allowed before the plan. A ticket or "work on X" is not approval. Only a reply to this plan is. After approval, keep going without stopping, unless the approach, scope or file list changes, or you need a step that the working rules say to ask about first. No "work without asking" mode overrides this gate. Only a work type does.
+Reading and searching are allowed before the plan. A ticket or "work on X" is not approval. Only a reply to this plan is. After approval, keep going without stopping, unless the approach, scope or file list changes, the work will go over the stated size, or you need a step that the working rules say to ask about first. "Continue" resumes the step in progress. It does not approve more agents or a larger size. No "work without asking" mode overrides this gate. Only a work type does.
 
 ## 3. Implement
 If you can spawn subagents, use the automatic-subagent-workflow skill. If you cannot, do the work yourself, run the same reviews afterwards, and state in your final report that the reviews were self-reviews.
@@ -39,7 +40,7 @@ End every task with these, in this order. Report on the whole task, not your las
 - **State:** Not started, Plan, In progress, Blocked, Complete, Failed or Abandoned. Complete means all required work is done, ports included. For Blocked, say what you need.
 - **Git state:** a table with Commit | Branch | Worktree | Status (Planned, In progress, Review, Ready to merge, Merged). Write "None" rather than drop a row. If not committed, say why.
 
-Then list assumptions and follow-ups. Give bugs a severity, and security issues a severity and priority. Give each open item a path: fix now, ticket, or new session. Leave work undone only for one of three reasons: it needs an owner decision (give one recommendation), the user gated it, or it is unrelated (give the ticket). Say when the chat can be archived.
+Then list assumptions and follow-ups. Give bugs a severity, and security issues a severity and priority. Give each open item a path: fix now, ticket, or new session. Leave work undone only for one of four reasons: it needs an owner decision (give one recommendation), the user gated it, it is unrelated (give the ticket), or it is past the fix round limit. Say when the chat can be archived.
 
 ## Compaction
 When you summarise or compact, record six things: the goal, confirmed facts, key files, changes made, failed approaches, the next action.

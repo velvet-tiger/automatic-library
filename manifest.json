@@ -155,7 +155,7 @@
       "files": [
         {
           "path": "skills/automatic-security-review/SKILL.md",
-          "sha256": "4a4ff456774f7f152d8813c1149b2e2a1db6e3a8732c56a6cc464d0c983bfa1c"
+          "sha256": "aedd61069ca35673b3426f959df63ac73f45dfe8bd66def3e6d0db4c98bee914"
         },
         {
           "path": "skills/automatic-security-review/skill.json",
@@ -170,7 +170,7 @@
       "files": [
         {
           "path": "skills/automatic-subagent-workflow/SKILL.md",
-          "sha256": "00d5c2ad97c70eb07524fdc0ea670c05f74e7daba5a93c834e3558402868bd4e"
+          "sha256": "71bb664577f4baed0d1342244ef7359102e9fec94311b58fda05aab235311e5b"
         },
         {
           "path": "skills/automatic-subagent-workflow/skill.json",
@@ -211,7 +211,7 @@
       "pack": "automatic",
       "id": "general",
       "path": "rules/automatic/general.md",
-      "sha256": "3ff13f2707d6914bb614d4df69362efc6c9f8132e70ba8bfea7cc020dd01b312"
+      "sha256": "0b9b591f957e6e0337f9af8634ba201dfbfdc2131f51a7da5a84bbe9fefd466d"
     },
     {
       "kind": "rule",
@@ -225,7 +225,7 @@
       "pack": "automatic",
       "id": "process",
       "path": "rules/automatic/process.md",
-      "sha256": "e8d6b04cde9f94fb27506671e55c28fd39d3ef93a6ab8e8a731301e7025ab07d"
+      "sha256": "8376c0c245f57df59fd7a11cacad368e2a91f4badd1afe486d81973a5618008a"
     },
     {
       "kind": "rule",
@@ -239,7 +239,7 @@
       "pack": "automatic",
       "id": "workflow",
       "path": "rules/automatic/workflow.md",
-      "sha256": "89a08680be4f672eb2d344c49d6b1cf9190f0ba03df4877fe9e7162c589d706c"
+      "sha256": "63f975872a5479ad87a6fbee45a9e02e6f1543d57332552401c958fd9e00e285"
     },
     {
       "kind": "instruction",
