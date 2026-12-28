@@ -170,7 +170,7 @@
       "files": [
         {
           "path": "skills/automatic-subagent-workflow/SKILL.md",
-          "sha256": "71bb664577f4baed0d1342244ef7359102e9fec94311b58fda05aab235311e5b"
+          "sha256": "5e49e85ef4947580468b353fa054f75171fb8843ae0eb2792c71c03686599646"
         },
         {
           "path": "skills/automatic-subagent-workflow/skill.json",
@@ -258,7 +258,7 @@
       "pack": "automatic",
       "id": "code-reviewer",
       "path": "subagents/automatic/code-reviewer.md",
-      "sha256": "8ca56bf4a744e3086f3026bf6265e9637b2f2c720baf2379b821942fb4d15fe7"
+      "sha256": "bc0a8ff837e28141775d317db975bf5dbe77572a2e6fadb7b300fcea36454bcb"
     },
     {
       "kind": "subagent",
@@ -273,6 +273,20 @@
       "id": "planner",
       "path": "subagents/automatic/planner.md",
       "sha256": "d2f5c04ba065a2cb9ae5804de73f9993ef9efc52e36cffba006d765b4352d569"
+    },
+    {
+      "kind": "subagent",
+      "pack": "automatic",
+      "id": "qa-reviewer",
+      "path": "subagents/automatic/qa-reviewer.md",
+      "sha256": "0edf0f8ea16f8c85eeb8ea41b0b904dcfdc59d0cdc3281b2c2582f9acadb02ed"
+    },
+    {
+      "kind": "subagent",
+      "pack": "automatic",
+      "id": "security-reviewer",
+      "path": "subagents/automatic/security-reviewer.md",
+      "sha256": "c671ae1fe640ff7664fd3cdeead720b49d15c10d2bcf15aeffae4ab87701204d"
     }
   ]
 }

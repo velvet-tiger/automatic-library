@@ -78,9 +78,11 @@ Subagents are focused agents an orchestrating agent can delegate to. Automatic i
 
 | Subagent | Role |
 |---|---|
-| [`code-reviewer`](subagents/automatic/code-reviewer.md) | Senior code reviewer for correctness, quality, and security. Called immediately after writing or modifying code. Read-only tools. |
+| [`code-reviewer`](subagents/automatic/code-reviewer.md) | General code reviewer for correctness, quality, and security. Called when the user asks for a review of a change. No file-editing tools. |
 | [`debugger`](subagents/automatic/debugger.md) | Debugging specialist that can also apply fixes. Called when investigating failures, errors, or unexpected behaviour. |
 | [`planner`](subagents/automatic/planner.md) | Software architect focused on planning and design decisions. Called when scoping a feature, refactoring, or making structural changes. Runs in plan mode with read-only tools. |
+| [`qa-reviewer`](subagents/automatic/qa-reviewer.md) | Adversarial QA reviewer for one finished commit. Follows the `automatic-qa-review` skill. Used by `automatic-subagent-workflow`. No file-editing tools. |
+| [`security-reviewer`](subagents/automatic/security-reviewer.md) | Adversarial security reviewer for one finished commit. Follows the `automatic-security-review` skill. Used by `automatic-subagent-workflow`. No file-editing tools. |
 
 ### Hooks
 

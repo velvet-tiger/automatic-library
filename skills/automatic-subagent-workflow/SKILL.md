@@ -23,6 +23,13 @@ These apply to every step.
 - Write check output and findings to
   `$(git rev-parse --git-common-dir)/review/<sha>/`. Every worktree can read
   that directory and it is never committed.
+- Write files there with a shell redirect, in a command that does nothing else.
+  Some harnesses refuse file-editing tools and chained commands outside an
+  isolated agent's own worktree. If the redirect is refused too, the agent
+  returns the content and you save the file.
+- If the ticket is not a file the reviewers can read, save its text and
+  acceptance criteria as `ticket.md` in the review directory and pass that path.
+  The reviewer agents have no access to issue trackers.
 - Subagent return messages follow the return contract for their step, with
   no summary of work done.
 
@@ -82,12 +89,18 @@ cryptography, or secrets. If unsure, treat the file as high-risk.
    that commit. Give each one the ticket reference, the base ref, the commit
    SHA, and the review directory path. Do not give them the development agent's
    summary.
-    - QA reviewer: the automatic-qa-review skill.
-    - Security reviewer: the automatic-security-review skill. Also give it the list of
-      files that matched the security surface, as a starting point, not a limit.
-    - Combined reviewer: both skills, and the same list of security-surface
-      files. It completes the security pass and writes `findings-security.md`
-      before it starts the QA pass.
+    - QA reviewer: the `qa-reviewer` agent, which follows the
+      automatic-qa-review skill.
+    - Security reviewer: the `security-reviewer` agent, which follows the
+      automatic-security-review skill. Also give it the list of files that
+      matched the security surface, as a starting point, not a limit.
+    - Combined reviewer: the `security-reviewer` agent, asked for a combined
+      review, with the same list of security-surface files. It completes the
+      security pass and writes `findings-security.md` before it starts the QA
+      pass.
+
+   If a named agent is not installed, use a general-purpose agent with the same
+   skill or skills, on your largest model at high effort.
 
    If the layout is two reviewers and worktrees are unavailable, run the
    security review first, then QA.
@@ -117,6 +130,9 @@ cryptography, or secrets. If unsure, treat the file as high-risk.
 8. Send each reviewer one message (continue it): the fix commit SHA and the
    IDs it raised. It reads `git diff <reviewed sha>..<fix sha>` and returns,
    for each ID, "resolved" or "not resolved" with one sentence. Re-check only.
+   If a reviewer cannot be continued, for example because its worktree was
+   removed, spawn a new one of the same kind. Give it the findings file path,
+   the IDs, both SHAs and the review directory of the fix commit.
 9. Two fix rounds is the limit for the whole task, whatever the severity of what
    remains. Splitting the task or using a new agent does not reset the count.
    Then stop, list what is open, and ask the user.
